@@ -1,0 +1,9 @@
+.wrangler/
+node_modules/
+*.mp4
+*.mov
+*.webm
+.DS_Store
+Thumbs.db
+.env
+.env.*

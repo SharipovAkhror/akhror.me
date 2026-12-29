@@ -1,0 +1,580 @@
+/* ==========================================================================
+ * akhror.me — V3 Design System Tokens
+ * Architecture: Quiet Instrument V3 (5×5 Living Backgrounds × Personal Moods)
+ * Moods:        alabaster (default light) | samarkand | sage | graphite | dusk
+ * Fonts:        Geist + Geist Mono (SIL OFL 1.1, strict max 2 families)
+ * Glass:        Layered Apple-style Liquid Glass (chrome, dock, buttons, pills)
+ * Radii:        Unified concentric formula (R_outer = R_inner + padding)
+ * Contrast:     WCAG 2.2 AA/AAA verified >= 4.5:1 EVERY ink × EVERY surface
+ *               (including worst-case atmospheric wash peaks!)
+ * Spec:         akhror-me/DESIGN-SYSTEM-V3.md
+ * ========================================================================== */
+
+:root {
+  /* ----------------------------------------------------------------------
+   * 1. Typography (STRICT MAX 2 FAMILIES — SIL OFL 1.1, NO Apple SF files)
+   * ---------------------------------------------------------------------- */
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Minor-Third scale (r = 1.200 on 16px base; restrained 36px ceiling) */
+  --text-2xs:  0.6875rem;                                /* 11px — ticks, meta labels */
+  --text-xs:   0.75rem;                                  /* 12px — badges, eyebrows, clock meta */
+  --text-sm:   0.875rem;                                 /* 14px — nav, ledger, controls */
+  --text-base: 1rem;                                     /* 16px — primary body prose */
+  --text-lg:   clamp(1.125rem, 1.04rem + 0.35vw, 1.25rem);  /* 18px -> 20px — card titles */
+  --text-xl:   clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);    /* 20px -> 24px — section h2 */
+  --text-2xl:  clamp(1.75rem, 1.48rem + 1.15vw, 2.25rem);   /* 28px -> 36px — hero h1 */
+  --text-clock: clamp(1.85rem, 1.55rem + 1.2vw, 2.35rem);   /* live Tashkent UTC+5 readout */
+
+  --leading-display: 1.08;
+  --leading-heading: 1.22;
+  --leading-snug:    1.35;
+  --leading-ui:      1.42;
+  --leading-body:    1.62;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.022em;
+  --tracking-title:   -0.017em;
+  --tracking-body:    -0.011em;
+  --tracking-ui:       0em;
+  --tracking-mono:    +0.012em;
+  --tracking-micro:   +0.06em;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+
+  --measure-prose: 68ch;
+  --measure-spine: 740px;
+  --container-max: 1120px;
+
+  /* ----------------------------------------------------------------------
+   * 2. Spacing & Layout Rhythm (Strict 4px / 8px Grid)
+   * ---------------------------------------------------------------------- */
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --gutter-mobile:  18px;
+  --gutter-tablet:  32px;
+  --gutter-desktop: 48px;
+  --hit-min:        44px;
+  --dock-clearance: 120px;
+
+  /* ----------------------------------------------------------------------
+   * 3. Unified Concentric Radii (R_outer = R_inner + padding)
+   * Apply uniformly across dock, buttons, pills, cards, covers, widget!
+   * ---------------------------------------------------------------------- */
+  --pad-dock:    5px;
+  --pad-panel:   8px;
+  --pad-panel-lg: 12px;
+  --pad-cert:    6px;
+  --pad-tile:    4px;
+  --pad-pill:    3px;
+
+  --radius-panel:        24px;
+  --radius-panel-inner:  calc(var(--radius-panel) - var(--pad-panel));     /* 16px */
+  --radius-panel-row:    calc(var(--radius-panel) - var(--pad-panel-lg));  /* 12px */
+
+  --radius-cert:         16px;
+  --radius-cert-inner:   calc(var(--radius-cert) - var(--pad-cert));       /* 10px */
+
+  --radius-tile:         12px;
+  --radius-tile-inner:   calc(var(--radius-tile) - var(--pad-tile));       /* 8px */
+
+  --radius-control:      12px;
+  --radius-chip:         8px;
+  --radius-pill:         999px;
+  --radius-pill-inner:   999px;
+
+  /* Dock capsule (44px inner controls + 5px padding = 54px outer -> r=27px) */
+  --radius-dock:         27px;
+  --radius-dock-inner:   calc(var(--radius-dock) - var(--pad-dock));       /* 22px */
+
+  /* Hairline thickness (DPR-aware) */
+  --hairline: 1px;
+
+  /* ----------------------------------------------------------------------
+   * 4. Brand Official Icon Colors (Exempt from UI neutral chrome rule)
+   * ---------------------------------------------------------------------- */
+  --brand-inexbrand-bg:    #0c0b0b;
+  --brand-inexbrand-red:   #e53935;
+  --brand-inexbrand-ivory: #f3f1ec;
+  --brand-linkedin:        #0a66c2;
+  --brand-telegram:        #26a5e4;
+  --brand-anthropic:       #d97757;
+  --brand-aut-light:       #80003a;
+  --brand-aut-teal:        #003432;
+  --brand-asu-maroon:      #8c1d40;
+  --brand-asu-gold:        #ffc627;
+  --brand-bc-light:        #23085a;
+  --brand-agentic-dot:     #f5c13b;
+  --brand-github-light:    #181717;
+  --brand-x-light:         #000000;
+  --brand-mono-dark:       #f5f5f7;
+
+  /* ----------------------------------------------------------------------
+   * 5. Motion Physics — Damped Springs (m = 1, closed-form linear())
+   *   touch   T=0.18s z=0.90 w0=34.91 k=1218.5 c=62.83  (overshoot 0.15%)
+   *   control T=0.28s z=0.92 w0=22.44 k=503.6  c=41.29  (overshoot 0.06%)
+   *   move    T=0.38s z=0.86 w0=16.53 k=273.4  c=28.44  (overshoot 0.50%)
+   *   settle  T=0.50s z=1.00 w0=12.57 k=157.9  c=25.13  (overshoot 0.00%)
+   * ---------------------------------------------------------------------- */
+  --spring-touch-ms:   250ms;
+  --spring-touch:      linear(0, 0.0729, 0.2258, 0.3956, 0.5512, 0.6803, 0.7805, 0.8547, 0.9074, 0.9434, 0.9672, 0.9823, 0.9915, 0.9968, 0.9996, 1.001, 1.0015, 1.0015, 1.0013, 1.0011, 1);
+
+  --spring-control-ms: 300ms;
+  --spring-control:    linear(0, 0.0467, 0.1524, 0.2808, 0.4105, 0.5299, 0.6337, 0.7203, 0.7904, 0.8458, 0.8885, 0.9208, 0.9448, 0.9624, 0.975, 0.9839, 0.99, 0.9941, 0.9968, 0.9985, 1);
+
+  --spring-move-ms:    540ms;
+  --spring-move:       linear(0, 0.0769, 0.2386, 0.4176, 0.5802, 0.7131, 0.8139, 0.8862, 0.9353, 0.9669, 0.9862, 0.997, 1.0024, 1.0046, 1.005, 1.0045, 1.0037, 1.0028, 1.002, 1.0013, 1);
+
+  --spring-settle-ms:  740ms;
+  --spring-settle:     linear(0, 0.0805, 0.2403, 0.409, 0.5576, 0.6777, 0.7697, 0.838, 0.8874, 0.9225, 0.9471, 0.9641, 0.9758, 0.9838, 0.9892, 0.9928, 0.9952, 0.9968, 0.9979, 0.9986, 1);
+
+  --ease-press:        cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo:     cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-press:    140ms;
+  --duration-hover:    200ms;
+  --duration-sheen:    320ms;
+  --duration-fade:     220ms;
+  --press-scale:       0.965;
+
+  /* Z-index layers */
+  --z-bg:       0;
+  --z-frame:    2;
+  --z-content:  10;
+  --z-studio:   90;
+  --z-dock:     100;
+  --z-modal:    150;
+  --z-skip:     200;
+
+  /* Default mood = alabaster (Light). Duplicated under [data-mood="alabaster"]. */
+  color-scheme: light;
+
+  --bg:             #fbfbfd;
+  --surface:        #ffffff;
+  --surface-subtle: #f1f2f6;
+  --surface-inset:  #e8eaf0;
+
+  /* Inks — verified min >= 4.92:1 across bg/surface/subtle/inset/wash */
+  --ink:            #111113; /* 15.68–18.86:1 */
+  --ink-2:          #45474f; /*  7.70– 9.26:1 */
+  --ink-3:          #595c66; /*  5.55– 6.67:1 */
+  --ink-ghost:      #60646e; /*  4.92– 5.92:1 */
+
+  --accent:         #1b4999; /*  7.10– 8.54:1 */
+  --accent-hover:   #133572; /*  9.81–11.80:1 */
+  --accent-ink:     #ffffff;
+  --accent-subtle:  rgba(27, 73, 153, 0.08);
+  --accent-border:  rgba(27, 73, 153, 0.28);
+
+  --status-free:    #166534; /* calm muted green indicator dot */
+  --status-busy:    #9a6700; /* calm muted amber class-time dot */
+
+  --border-hairline: rgba(17, 17, 19, 0.09);
+  --border-strong:   rgba(17, 17, 19, 0.18);
+  --border-solid:    #d5d7df;
+  --guide-rail:      rgba(17, 17, 19, 0.07);
+  --frame-mark:      rgba(17, 17, 19, 0.24);
+
+  /* Atmospheric living-background tones (subtle <= 8-10% shift for Liquid Glass) */
+  --atmo-a: rgba(206, 221, 246, 0.58);
+  --atmo-b: rgba(227, 223, 242, 0.44);
+  --atmo-c: rgba(210, 232, 230, 0.42);
+  --atmo-ink: rgba(17, 17, 19, 0.075);
+  --atmo-grain-opacity: 0.032;
+
+  /* Paired brand icon tints (prevent white-on-white / black-on-black) */
+  --brand-aut:    var(--brand-aut-light);
+  --brand-bc:     var(--brand-bc-light);
+  --brand-github: var(--brand-github-light);
+  --brand-x:      var(--brand-x-light);
+
+  /* Genuine Apple-style Liquid Glass (clearly visible over living bg!) */
+  --glass-bg:          rgba(255, 255, 255, 0.54);
+  --glass-bg-hover:    rgba(255, 255, 255, 0.66);
+  --glass-bg-strong:   rgba(255, 255, 255, 0.72);
+  --glass-blur:        blur(14px) saturate(175%);
+  --glass-outer-edge:  0 0 0 0.5px rgba(255, 255, 255, 0.75), 0 0 0 1px rgba(17, 17, 19, 0.08);
+  --glass-inner-bevel: inset 0 1.2px 0 rgba(255, 255, 255, 0.94),
+                       inset 0 -1px 1px rgba(17, 17, 19, 0.08),
+                       inset 0 10px 16px -10px rgba(255, 255, 255, 0.62);
+  --glass-elevation:   0 10px 28px -8px rgba(17, 17, 19, 0.14), 0 2px 6px rgba(17, 17, 19, 0.05);
+  --glass-sheen:       linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, transparent 72%);
+
+  /* Translucent quiet cards over living background */
+  --card-bg:           rgba(255, 255, 255, 0.68);
+  --card-bg-hover:     rgba(255, 255, 255, 0.84);
+  --shadow-subtle:     0 1px 2px rgba(17, 17, 19, 0.03), 0 8px 24px -6px rgba(17, 17, 19, 0.06);
+
+  --btn-primary-bg:    #111113;
+  --btn-primary-ink:   #fbfbfd;
+  --thumb-bg:          rgba(255, 255, 255, 0.92);
+  --thumb-shadow:      0 1px 3px rgba(17, 17, 19, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --focus-ring:        #1b4999;
+  --focus-ring-offset: 2px;
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+/* ==========================================================================
+ * 6. Five Personal Color Moods (`data-mood="..."`)
+ * ========================================================================== */
+
+/* Mood 1: Alabaster (Default Light — crisp Apple porcelain & drafting cobalt) */
+:root[data-mood="alabaster"],
+:root[data-theme="light"]:not([data-mood]) {
+  color-scheme: light;
+}
+
+/* Mood 2: Samarkand (Warm Light — travertine ivory, espresso ink, lapis blue) */
+:root[data-mood="samarkand"] {
+  color-scheme: light;
+
+  --bg:             #f6f1e8;
+  --surface:        #fcf9f3;
+  --surface-subtle: #ece4d7;
+  --surface-inset:  #e3d9c8;
+
+  /* Verified min >= 4.99:1 across bg/surface/subtle/inset/wash */
+  --ink:            #1b1611; /* 12.85–17.09:1 */
+  --ink-2:          #4c4136; /*  7.10– 9.44:1 */
+  --ink-3:          #615345; /*  5.31– 7.06:1 */
+  --ink-ghost:      #655748; /*  4.99– 6.64:1 */
+
+  --accent:         #1c4b7a; /*  6.43– 8.55:1 (Samarkand lapis) */
+  --accent-hover:   #133659; /*  8.84–11.76:1 */
+  --accent-ink:     #fcf9f3;
+  --accent-subtle:  rgba(28, 75, 122, 0.09);
+  --accent-border:  rgba(28, 75, 122, 0.30);
+
+  --border-hairline: rgba(27, 22, 17, 0.10);
+  --border-strong:   rgba(27, 22, 17, 0.20);
+  --border-solid:    #d2c6b3;
+  --guide-rail:      rgba(27, 22, 17, 0.075);
+  --frame-mark:      rgba(27, 22, 17, 0.26);
+
+  --atmo-a: rgba(226, 206, 176, 0.62);
+  --atmo-b: rgba(196, 212, 228, 0.45);
+  --atmo-c: rgba(225, 198, 178, 0.46);
+  --atmo-ink: rgba(27, 22, 17, 0.08);
+  --atmo-grain-opacity: 0.04;
+
+  --brand-aut:    var(--brand-aut-light);
+  --brand-bc:     var(--brand-bc-light);
+  --brand-github: var(--brand-github-light);
+  --brand-x:      var(--brand-x-light);
+
+  --glass-bg:          rgba(252, 249, 243, 0.56);
+  --glass-bg-hover:    rgba(252, 249, 243, 0.68);
+  --glass-bg-strong:   rgba(252, 249, 243, 0.76);
+  --glass-outer-edge:  0 0 0 0.5px rgba(255, 253, 248, 0.75), 0 0 0 1px rgba(27, 22, 17, 0.09);
+  --glass-inner-bevel: inset 0 1.2px 0 rgba(255, 253, 248, 0.92),
+                       inset 0 -1px 1px rgba(27, 22, 17, 0.09),
+                       inset 0 10px 16px -10px rgba(255, 253, 248, 0.58);
+  --glass-elevation:   0 10px 28px -8px rgba(45, 34, 22, 0.14), 0 2px 6px rgba(45, 34, 22, 0.05);
+
+  --card-bg:         rgba(252, 249, 243, 0.66);
+  --card-bg-hover:   rgba(252, 249, 243, 0.84);
+  --btn-primary-bg:  #1b1611;
+  --btn-primary-ink: #fcf9f3;
+  --thumb-bg:        rgba(255, 253, 248, 0.94);
+  --thumb-shadow:    0 1px 3px rgba(27, 22, 17, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --focus-ring:      #1c4b7a;
+}
+
+/* Mood 3: Sage (Botanical Paper Light — echoes AUT academic teal) */
+:root[data-mood="sage"] {
+  color-scheme: light;
+
+  --bg:             #f1f4f0;
+  --surface:        #f8fbf7;
+  --surface-subtle: #e5ebe4;
+  --surface-inset:  #dce4da;
+
+  /* Verified min >= 4.96:1 across bg/surface/subtle/inset/wash */
+  --ink:            #121b17; /* 13.52–16.85:1 */
+  --ink-2:          #3d4a44; /*  7.14– 8.90:1 */
+  --ink-3:          #4d5c55; /*  5.42– 6.76:1 */
+  --ink-ghost:      #52625a; /*  4.96– 6.19:1 */
+
+  --accent:         #0f514b; /*  7.03– 8.76:1 */
+  --accent-hover:   #0a3b37; /*  9.54–11.89:1 */
+  --accent-ink:     #f8fbf7;
+  --accent-subtle:  rgba(15, 81, 75, 0.09);
+  --accent-border:  rgba(15, 81, 75, 0.28);
+
+  --border-hairline: rgba(18, 27, 23, 0.095);
+  --border-strong:   rgba(18, 27, 23, 0.19);
+  --border-solid:    #c7d1c8;
+  --guide-rail:      rgba(18, 27, 23, 0.07);
+  --frame-mark:      rgba(18, 27, 23, 0.24);
+
+  --atmo-a: rgba(196, 222, 206, 0.60);
+  --atmo-b: rgba(194, 218, 218, 0.48);
+  --atmo-c: rgba(218, 226, 206, 0.46);
+  --atmo-ink: rgba(18, 27, 23, 0.075);
+  --atmo-grain-opacity: 0.036;
+
+  --brand-aut:    var(--brand-aut-light);
+  --brand-bc:     var(--brand-bc-light);
+  --brand-github: var(--brand-github-light);
+  --brand-x:      var(--brand-x-light);
+
+  --glass-bg:          rgba(248, 251, 247, 0.56);
+  --glass-bg-hover:    rgba(248, 251, 247, 0.68);
+  --glass-bg-strong:   rgba(248, 251, 247, 0.76);
+  --glass-outer-edge:  0 0 0 0.5px rgba(255, 255, 255, 0.75), 0 0 0 1px rgba(18, 27, 23, 0.09);
+  --glass-inner-bevel: inset 0 1.2px 0 rgba(255, 255, 255, 0.92),
+                       inset 0 -1px 1px rgba(18, 27, 23, 0.08),
+                       inset 0 10px 16px -10px rgba(255, 255, 255, 0.58);
+  --glass-elevation:   0 10px 28px -8px rgba(18, 35, 28, 0.13), 0 2px 6px rgba(18, 35, 28, 0.05);
+
+  --card-bg:         rgba(248, 251, 247, 0.66);
+  --card-bg-hover:   rgba(248, 251, 247, 0.84);
+  --btn-primary-bg:  #121b17;
+  --btn-primary-ink: #f8fbf7;
+  --thumb-bg:        rgba(255, 255, 255, 0.94);
+  --thumb-shadow:    0 1px 3px rgba(18, 27, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --focus-ring:      #0f514b;
+}
+
+/* Mood 4: Graphite (True Obsidian Dark — OLED black, ivory ink, ice cobalt) */
+:root[data-mood="graphite"],
+:root[data-theme="dark"]:not([data-mood]) {
+  color-scheme: dark;
+
+  --bg:             #000000;
+  --surface:        #0b0b0d;
+  --surface-subtle: #151518;
+  --surface-inset:  #1e1e23;
+
+  /* Verified min >= 4.84:1 across bg/surface/subtle/inset/wash */
+  --ink:            #f5f5f7; /* 15.24–19.29:1 */
+  --ink-2:          #b4b5bf; /*  8.14–10.30:1 */
+  --ink-3:          #9799a5; /*  5.86– 7.42:1 */
+  --ink-ghost:      #888a96; /*  4.84– 6.12:1 */
+
+  --accent:         #7caaff; /*  7.15– 9.05:1 */
+  --accent-hover:   #a0c2ff; /*  9.21–11.66:1 */
+  --accent-ink:     #0b0b0d;
+  --accent-subtle:  rgba(124, 170, 255, 0.12);
+  --accent-border:  rgba(124, 170, 255, 0.34);
+
+  --status-free:    #5fd38d;
+  --status-busy:    #f5c13b;
+
+  --border-hairline: rgba(245, 245, 247, 0.11);
+  --border-strong:   rgba(245, 245, 247, 0.22);
+  --border-solid:    #2c2c33;
+  --guide-rail:      rgba(245, 245, 247, 0.065);
+  --frame-mark:      rgba(245, 245, 247, 0.26);
+
+  --atmo-a: rgba(38, 56, 88, 0.42);
+  --atmo-b: rgba(46, 38, 72, 0.34);
+  --atmo-c: rgba(26, 56, 62, 0.32);
+  --atmo-ink: rgba(245, 245, 247, 0.085);
+  --atmo-grain-opacity: 0.04;
+
+  --brand-aut:    var(--brand-mono-dark);
+  --brand-bc:     var(--brand-mono-dark);
+  --brand-github: var(--brand-mono-dark);
+  --brand-x:      var(--brand-mono-dark);
+
+  --glass-bg:          rgba(22, 23, 28, 0.50);
+  --glass-bg-hover:    rgba(30, 32, 39, 0.62);
+  --glass-bg-strong:   rgba(22, 23, 28, 0.68);
+  --glass-outer-edge:  0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.55);
+  --glass-inner-bevel: inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
+                       inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+                       inset 0 10px 16px -10px rgba(255, 255, 255, 0.16);
+  --glass-elevation:   0 12px 32px -6px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --glass-sheen:       linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.18) 48%, transparent 72%);
+
+  --card-bg:         rgba(16, 16, 20, 0.62);
+  --card-bg-hover:   rgba(24, 24, 29, 0.78);
+  --shadow-subtle:   0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+  --btn-primary-bg:  #f5f5f7;
+  --btn-primary-ink: #0b0b0d;
+  --thumb-bg:        rgba(255, 255, 255, 0.16);
+  --thumb-shadow:    0 1px 3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --focus-ring:      #7caaff;
+}
+
+/* Mood 5: Dusk (Warm Twilight Charcoal Dark — cool silver ink, muted brass) */
+:root[data-mood="dusk"] {
+  color-scheme: dark;
+
+  --bg:             #0e1117;
+  --surface:        #141821;
+  --surface-subtle: #1c222d;
+  --surface-inset:  #242b38;
+
+  /* Verified min >= 4.64:1 across bg/surface/subtle/inset/wash */
+  --ink:            #edf1f7; /* 12.54–16.67:1 */
+  --ink-2:          #b4bcc9; /*  7.43– 9.88:1 */
+  --ink-3:          #96a0b1; /*  5.39– 7.16:1 */
+  --ink-ghost:      #8994a6; /*  4.64– 6.16:1 */
+
+  --accent:         #e2a866; /*  6.79– 9.02:1 (warm twilight brass) */
+  --accent-hover:   #f0be82; /*  8.39–11.15:1 */
+  --accent-ink:     #141821;
+  --accent-subtle:  rgba(226, 168, 102, 0.13);
+  --accent-border:  rgba(226, 168, 102, 0.34);
+
+  --status-free:    #6ed399;
+  --status-busy:    #e2a866;
+
+  --border-hairline: rgba(237, 241, 247, 0.11);
+  --border-strong:   rgba(237, 241, 247, 0.22);
+  --border-solid:    #303847;
+  --guide-rail:      rgba(237, 241, 247, 0.065);
+  --frame-mark:      rgba(237, 241, 247, 0.26);
+
+  --atmo-a: rgba(58, 66, 98, 0.44);
+  --atmo-b: rgba(88, 62, 52, 0.30);
+  --atmo-c: rgba(42, 70, 88, 0.36);
+  --atmo-ink: rgba(237, 241, 247, 0.085);
+  --atmo-grain-opacity: 0.042;
+
+  --brand-aut:    var(--brand-mono-dark);
+  --brand-bc:     var(--brand-mono-dark);
+  --brand-github: var(--brand-mono-dark);
+  --brand-x:      var(--brand-mono-dark);
+
+  --glass-bg:          rgba(24, 30, 42, 0.50);
+  --glass-bg-hover:    rgba(32, 39, 54, 0.62);
+  --glass-bg-strong:   rgba(24, 30, 42, 0.68);
+  --glass-outer-edge:  0 0 0 0.5px rgba(237, 241, 247, 0.22), 0 0 0 1px rgba(8, 10, 14, 0.50);
+  --glass-inner-bevel: inset 0 1.2px 0 rgba(237, 241, 247, 0.34),
+                       inset 0 -1px 1px rgba(237, 241, 247, 0.08),
+                       inset 0 10px 16px -10px rgba(237, 241, 247, 0.14);
+  --glass-elevation:   0 12px 32px -6px rgba(4, 6, 10, 0.58), 0 2px 6px rgba(4, 6, 10, 0.32);
+  --glass-sheen:       linear-gradient(115deg, transparent 20%, rgba(255, 244, 224, 0.18) 48%, transparent 72%);
+
+  --card-bg:         rgba(20, 24, 33, 0.64);
+  --card-bg-hover:   rgba(28, 34, 45, 0.80);
+  --shadow-subtle:   0 1px 2px rgba(4, 6, 10, 0.35), 0 10px 26px -8px rgba(4, 6, 10, 0.45);
+  --btn-primary-bg:  #edf1f7;
+  --btn-primary-ink: #141821;
+  --thumb-bg:        rgba(237, 241, 247, 0.16);
+  --thumb-shadow:    0 1px 3px rgba(4, 6, 10, 0.42), inset 0 1px 0 rgba(237, 241, 247, 0.26);
+  --focus-ring:      #e2a866;
+}
+
+/* ------------------------------------------------------------------------
+ * 7. Progressive Continuous-Corner Enhancement (where supported)
+ * ------------------------------------------------------------------------ */
+@supports (corner-shape: squircle) {
+  .squircle {
+    corner-shape: squircle;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 8. Accessibility & Preference Fallbacks (standards.md §3.17)
+ * ------------------------------------------------------------------------ */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-mood],
+  :root[data-theme="dark"] {
+    --glass-bg:          var(--surface);
+    --glass-bg-hover:    var(--surface-subtle);
+    --glass-bg-strong:   var(--surface);
+    --glass-blur:        none;
+    --glass-outer-edge:  0 0 0 1px var(--border-solid);
+    --glass-inner-bevel: none;
+    --glass-elevation:   0 2px 8px rgba(0, 0, 0, 0.10);
+    --glass-sheen:       none;
+    --card-bg:           var(--surface);
+    --card-bg-hover:     var(--surface-subtle);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-mood="alabaster"],
+  :root[data-mood="samarkand"],
+  :root[data-mood="sage"] {
+    --ink:             #000000;
+    --ink-2:           #26262b;
+    --ink-3:           #383840;
+    --ink-ghost:       #44444d;
+    --border-hairline: rgba(0, 0, 0, 0.32);
+    --border-strong:   rgba(0, 0, 0, 0.54);
+    --border-solid:    #44444d;
+    --glass-bg:        var(--surface);
+    --glass-bg-hover:  var(--surface-subtle);
+    --glass-bg-strong: var(--surface);
+    --glass-blur:      none;
+    --glass-outer-edge: 0 0 0 1.5px #000000;
+    --glass-inner-bevel: none;
+    --glass-sheen:     none;
+    --card-bg:         var(--surface);
+    --card-bg-hover:   var(--surface-subtle);
+  }
+
+  :root[data-mood="graphite"],
+  :root[data-mood="dusk"],
+  :root[data-theme="dark"]:not([data-mood]) {
+    --ink:             #ffffff;
+    --ink-2:           #e5e7ec;
+    --ink-3:           #cfd3dc;
+    --ink-ghost:       #bcc1cc;
+    --border-hairline: rgba(255, 255, 255, 0.34);
+    --border-strong:   rgba(255, 255, 255, 0.58);
+    --border-solid:    #9096a4;
+    --glass-bg:        var(--surface);
+    --glass-bg-hover:  var(--surface-subtle);
+    --glass-bg-strong: var(--surface);
+    --glass-blur:      none;
+    --glass-outer-edge: 0 0 0 1.5px #ffffff;
+    --glass-inner-bevel: none;
+    --glass-sheen:     none;
+    --card-bg:         var(--surface);
+    --card-bg-hover:   var(--surface-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spring-touch-ms:   120ms;
+    --spring-control-ms: 120ms;
+    --spring-move-ms:    120ms;
+    --spring-settle-ms:  120ms;
+    --spring-touch:      linear;
+    --spring-control:    linear;
+    --spring-move:       linear;
+    --spring-settle:     linear;
+    --duration-press:    100ms;
+    --duration-hover:    120ms;
+    --duration-sheen:    0ms;
+    --duration-fade:     120ms;
+    --press-scale:       1;
+  }
+}
+
+/* Suppress CSS transitions for 1 animation frame during mood/theme swap */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
